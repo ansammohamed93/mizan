@@ -1,0 +1,31 @@
+:root {
+  --paper: #f4efe4;
+  --paper-2: #ebe4d5;
+  --sheet: #fbf8f1;
+  --ink: #16233a;
+  --ink-soft: #55607a;
+  --ink-faint: #8b93a6;
+  --rule: rgba(22, 35, 58, 0.16);
+  --rule-2: rgba(22, 35, 58, 0.34);
+  --brass: #a4802f;
+  --on-brass: #fbf8f1;
+  --font-display: "Noto Naskh Arabic", "Times New Roman", serif;
+  --font-text: "Readex Pro", system-ui, sans-serif;
+  --wrap: 1100px;
+  --narrow: 46rem;
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  --paper: #101827;
+  --paper-2: #18202f;
+  --sheet: #1c2534;
+  --ink: #ece6d8;
+  --ink-soft: #b3b9c6;
+  --ink-faint: #7f8798;
+  --rule: rgba(236, 230, 216, 0.16);
+  --rule-2: rgba(236, 230, 216, 0.34);
+  --brass: #d3aa55;
+  --on-brass: #101827;
+}
