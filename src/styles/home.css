@@ -404,3 +404,19 @@
     grid-column: 1;
   }
 }
+
+@media (min-width: 900px) {
+  .bal__svg {
+    width: min(34rem, 100%);
+  }
+
+  .bal__qs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+
+  .hero__text {
+    margin-inline: auto;
+    max-width: 40rem;
+  }
+}
