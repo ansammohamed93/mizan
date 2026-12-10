@@ -26,7 +26,7 @@ export default function Footer() {
       </div>
       <div className="wrap foot__bottom">
         <span>© {new Date().getFullYear()} {t.common.firmName}. {t.footer.rights}</span>
-        <span>Designed and developed by {t.site.designer}</span>
+        <span>تصميم وتطوير: {t.site.designer}</span>
       </div>
     </footer>
   );
