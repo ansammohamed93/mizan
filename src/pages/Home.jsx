@@ -4,24 +4,24 @@ import { usePageTitle } from "../hooks/usePageTitle.js";
 import Balance from "../components/Balance.jsx";
 import Reveal from "../components/Reveal.jsx";
 import "../styles/home.css";
+import LightHero from "../hero/LightHero.jsx";
+import { site } from "../hero/mizan.js";
+import { useTheme } from "../hooks/useTheme.jsx";
+import "../hero/mizan.css";
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, dir } = useLang();
+  const { isDark } = useTheme();
   usePageTitle(null);
 
   return (
     <main id="main">
-      <section className="hero">
-        <div className="wrap hero__in">
-          <p className="hero__badge">{t.hero.badge}</p>
-          <h1 className="hero__title">
-            {t.hero.title}
-            <em>{t.hero.titleAccent}</em>
-          </h1>
-          <p className="hero__text">{t.hero.text}</p>
-          <Balance />
-        </div>
-      </section>
+      <LightHero site={site} dark={isDark} rtl={dir === "rtl"}>
+        <p className="hero__badge">{t.hero.badge}</p>
+        <h1 className="hero__title">{t.hero.title}<em>{t.hero.titleAccent}</em></h1>
+        <p className="hero__text">{t.hero.text}</p>
+      </LightHero>
+      <div className="wrap"><Balance /></div>
 
       <section className="sec">
         <div className="wrap">
