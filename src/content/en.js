@@ -28,7 +28,7 @@ export const content = {
     "contact": "Contact"
   },
   "hero": {
-    "badge": "Licensed by the Bar Association, since 2009",
+    "badge": "A law firm in Alexandria, since 2009",
     "title": "Your case deserves",
     "titleAccent": "a clear argument",
     "text": "Mizan is a practice in Alexandria. We read your file before we speak, tell you the route, the timeline and the likely cost plainly, then stay on it step by step until the file closes.",
