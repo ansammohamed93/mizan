@@ -66,7 +66,7 @@ export default function Contact() {
               <label>
                 <span>{f.area}</span>
                 <select value={form.area} onChange={set("area")}>
-                  <option value="">—</option>
+                  <option value="" disabled>{f.areaPick}</option>
                   {AREAS.map((a) => <option key={a.id} value={a[lang].name}>{a[lang].name}</option>)}
                 </select>
                 {err.area ? <em>{err.area}</em> : null}

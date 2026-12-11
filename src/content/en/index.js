@@ -144,6 +144,7 @@ export const copy = {
     name: "Name",
     phone: "Mobile",
     area: "Area",
+    areaPick: "Choose an area",
     notes: "The matter in two lines",
     notesHint: "Example: dispute with a partner over company shares, I have the shareholders' agreement and the letters.",
     submit: "Send the request",

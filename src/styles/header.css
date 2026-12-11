@@ -17,9 +17,9 @@
 .hd.is-solid .hd__icon { border-color: var(--line); color: var(--text); }
 .hd__icon:hover { background: rgba(255,255,255,.16); }
 .hd.is-solid .hd__icon:hover { background: var(--bg-2); }
-.hd__burger { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); place-items: center; gap: 4px; }
+.hd__burger { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); place-items: center; align-content: center; gap: 5px; }
 .hd.is-solid .hd__burger { border-color: var(--line); }
-.hd__burger i { display: block; width: 15px; height: 1.5px; background: currentColor; color: #fff; }
+.hd__burger i { display: block; width: 16px; height: 2px; border-radius: 1px; background: currentColor; color: #fff; }
 .hd.is-solid .hd__burger i { color: var(--text); }
 .hd__panel { display: none; }
 @media (max-width: 980px) {
