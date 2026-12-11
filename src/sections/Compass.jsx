@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import Reveal from "../components/Reveal.jsx";
 import { AREAS, areaBySlug } from "../content/practice.js";
 import { useLang } from "../hooks/useLang.jsx";
 
@@ -46,7 +45,7 @@ export default function Compass() {
         <div className="cmp__in">
           <div className="cmp__ask">
             {c.questions.map((q, qi) => (
-              <Reveal className="cmp__q" key={q.id} delay={qi * 70}>
+              <div className="cmp__q" key={q.id}>
                 <p className="cmp__prompt">
                   <span className="cmp__num">{String(qi + 1).padStart(2, "0")}</span>
                   {q.prompt}
@@ -64,7 +63,7 @@ export default function Compass() {
                     </button>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
 

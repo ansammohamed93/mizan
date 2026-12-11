@@ -3,7 +3,7 @@
 .hd__bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: var(--header-h); max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 .hd__brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
 .hd.is-solid .hd__brand { color: var(--text); }
-.hd__mark { display: grid; place-items: center; width: 20px; height: 20px; color: var(--seal); }
+.hd__mark { display: grid; place-items: center; width: 26px; height: 26px; color: var(--seal); }
 .hd.is-solid .hd__mark { color: var(--seal); }
 .hd__name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: .02em; }
 .hd__nav { display: flex; gap: clamp(14px, 2vw, 30px); font-size: .9rem; color: rgba(255,255,255,.82); }

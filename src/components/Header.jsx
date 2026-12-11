@@ -26,8 +26,12 @@ export default function Header() {
       <div className="hd__bar">
         <Link className="hd__brand" to="/" onClick={() => setOpen(false)}>
           <span className="hd__mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M12 3.5v17M7.5 20.5h9M4.5 7.5h15M4.5 7.5 2 14h5zM19.5 7.5 17 14h5z" />
+            <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+              <rect width="26" height="26" rx="4" fill="currentColor" />
+              <g fill="none" stroke="#fff8f6" strokeWidth="1.4" strokeLinecap="round">
+                <path d="M13 6.2v13.2M9.4 19.4h7.2M6.6 9.4h12.8" />
+                <path d="M4.6 9.4 6.9 15h-4.6zM21.4 9.4 23.7 15h-4.6z" />
+              </g>
             </svg>
           </span>
           <span className="hd__name">{lang === "ar" ? site.brandAr : site.brand}</span>
