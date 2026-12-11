@@ -30,7 +30,7 @@ export default function Contact() {
   };
 
   const message = `${f.intro}\n${f.name}: ${form.name}\n${f.phone}: ${form.phone}\n${f.area}: ${form.area}\n${f.notes}: ${form.notes}`;
-  const wa = `${site.whatsapp}?text=${encodeURIComponent(message)}`;
+  const wa = `${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 
   return (
     <div className="inner">
@@ -92,7 +92,7 @@ export default function Contact() {
           </div>
           <div className="visit__block">
             <h2>{t.hours.call}</h2>
-            <a className="visit__tel" href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
+            <a className="visit__tel" href={site.contact.tel} dir="ltr">{site.contact.phone}</a>
             <Contacts className="contacts--row" />
           </div>
         </aside>

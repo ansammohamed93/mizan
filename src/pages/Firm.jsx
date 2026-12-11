@@ -50,7 +50,7 @@ export default function Firm() {
           <img src={SCENES.lawbook} alt="" loading="lazy" />
         </div>
         <div className="firm__cta">
-          <a className="btn btn--seal" href={site.whatsapp} target="_blank" rel="noreferrer">{t.hero.cta}</a>
+          <a className="btn btn--seal" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{t.hero.cta}</a>
           <Link className="morelink" to="/contact"><i />{t.nav.contact}</Link>
         </div>
       </div>

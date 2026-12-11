@@ -11,7 +11,7 @@ export default function Cta() {
       <div className="cta__in">
         <h2>{c.title}</h2>
         <p>{c.lead}</p>
-        <a className="btn btn--seal" href={site.whatsapp} target="_blank" rel="noreferrer">{c.button}</a>
+        <a className="btn btn--seal" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{c.button}</a>
       </div>
     </section>
   );

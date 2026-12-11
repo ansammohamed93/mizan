@@ -54,7 +54,7 @@ export default function Area() {
           <ul className="dish__tags">
             {copy.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
-          <a className="btn btn--seal" href={site.whatsapp} target="_blank" rel="noreferrer">
+          <a className="btn btn--seal" href={site.contact.whatsapp} target="_blank" rel="noreferrer">
             {c.cta.replace("{area}", copy.name)}
           </a>
         </div>
