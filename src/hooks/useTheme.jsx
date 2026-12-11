@@ -5,24 +5,17 @@ const STORE_KEY = "mizan:theme";
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
     return window.localStorage.getItem(STORE_KEY) || "light";
   });
-
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     window.localStorage.setItem(STORE_KEY, theme);
   }, [theme]);
-
   const value = useMemo(
-    () => ({
-      theme,
-      isDark: theme === "dark",
-      toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")),
-    }),
+    () => ({ theme, isDark: theme === "dark", toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) }),
     [theme]
   );
-
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

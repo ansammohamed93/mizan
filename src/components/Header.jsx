@@ -1,62 +1,60 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
-
-const links = [
-  ["/", "home"],
-  ["/practice", "practice"],
-  ["/about", "about"],
-  ["/team", "team"],
-  ["/reviews", "testimonials"],
-  ["/contact", "contact"],
-];
+import { useScrolled } from "../hooks/useScrolled.js";
+import { site } from "../content/site.js";
 
 export default function Header() {
-  const { t, toggle } = useLang();
+  const { t, toggle, lang } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const [open, setOpen] = useState(false);
+  const scrolled = useScrolled(30);
   const { pathname } = useLocation();
+  const solid = scrolled || pathname !== "/";
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
+  const links = [
+    ["/", t.nav.home],
+    ["/practice", t.nav.practice],
+    ["/firm", t.nav.firm],
+    ["/reviews", t.nav.reviews],
+    ["/contact", t.nav.contact],
+  ];
 
   return (
-    <header className="head">
-      <div className="head__in">
-        <Link to="/" className="mark">
-          <span className="mark__name">{t.common.firmName}</span>
-          <span className="mark__suf">{t.common.firmSuffix}</span>
+    <header className={`hd ${solid ? "is-solid" : ""} ${open ? "is-open" : ""}`}>
+      <div className="hd__bar">
+        <Link className="hd__brand" to="/" onClick={() => setOpen(false)}>
+          <span className="hd__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <path d="M12 3.5v17M7.5 20.5h9M4.5 7.5h15M4.5 7.5 2 14h5zM19.5 7.5 17 14h5z" />
+            </svg>
+          </span>
+          <span className="hd__name">{lang === "ar" ? site.brandAr : site.brand}</span>
         </Link>
-        <nav className="head__nav">
-          {links.map(([to, key]) => (
-            <NavLink key={to} to={to} end={to === "/"} className="head__link">
-              {t.nav[key]}
+
+        <nav className="hd__nav" aria-label={t.nav.home}>
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>
+              {label}
             </NavLink>
           ))}
         </nav>
-        <div className="head__tools">
-          <button type="button" className="tool" onClick={toggle}>{t.common.langLabel}</button>
-          <button type="button" className="tool tool--icon" onClick={toggleTheme} aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}>
-            {isDark ? (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z" />
-              </svg>
-            )}
+
+        <div className="hd__tools">
+          <button className="hd__icon" onClick={toggle} aria-label={t.ui.lang}>{t.ui.lang}</button>
+          <button className="hd__icon hd__icon--theme" onClick={toggleTheme} aria-label={t.ui.theme}>
+            {isDark ? "☾" : "☀"}
           </button>
-          <Link to="/contact" className="head__cta">{t.common.consult}</Link>
-          <button type="button" className="head__menu" aria-expanded={open} aria-label={t.common.menu} onClick={() => setOpen((v) => !v)}>
-            <span /><span />
+          <Link className="btn btn--seal btn--sm hd__book" to="/contact">{t.ui.consult}</Link>
+          <button className="hd__burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t.ui.menu}>
+            <i /><i />
           </button>
         </div>
       </div>
-      <div className={open ? "drawer is-open" : "drawer"}>
-        {links.map(([to, key]) => (
-          <NavLink key={to} to={to} end={to === "/"} className="drawer__link">{t.nav[key]}</NavLink>
+      <div className="hd__panel">
+        {links.map(([to, label]) => (
+          <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}</NavLink>
         ))}
       </div>
     </header>

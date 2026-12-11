@@ -1,24 +1,23 @@
-import { useLang } from "../hooks/useLang.jsx";
+import { site } from "../content/site.js";
 
-export default function Contacts({ onBlock }) {
-  const { t } = useLang();
-  const site = t.site;
+// أيقونات بس، من غير أي كلام.
+export default function Contacts({ className = "" }) {
   return (
-    <div className={onBlock ? "contacts contacts--block" : "contacts"}>
-      <a className="contacts__btn" href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.common.whatsapp} title={t.common.whatsapp}>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4Zm-3 4c-.3 0-.7.1-1 .4-.4.4-.9 1-.9 1.9s.7 1.9 1 2.3c.4.4 1.6 2 3.9 2.8 1.9.7 2.3.6 2.7.6.4 0 1.3-.5 1.5-1.1.2-.6.2-1 .1-1.1l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.1-.2.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.4-.4-.5-.4H9Z" />
+    <div className={`contacts ${className}`.trim()}>
+      <a href={site.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.4 8.75 21 11 21 14.1V21h-4v-6.1c0-1.46-.03-3.34-2.03-3.34-2.03 0-2.34 1.59-2.34 3.23V21H9z" />
         </svg>
       </a>
-      <a className="contacts__btn" href={site.phoneHref} aria-label={t.common.call} title={t.common.call}>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6.6 3.5h2.6l1.4 3.6-2 1.3a11 11 0 0 0 5 5l1.3-2 3.6 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />
+      <a href={site.social.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.1 8.1 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.1 4c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2s.8 2 .9 2.2c.1.2 1.5 2.5 3.7 3.4 1.8.8 2.2.7 2.6.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z" />
         </svg>
       </a>
-      <a className="contacts__btn" href={"mailto:" + site.email} aria-label={t.common.mail} title={t.common.mail}>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3.2" y="5.6" width="17.6" height="12.8" rx="1.4" />
-          <path d="m3.8 6.6 8.2 6 8.2-6" />
+      <a href={site.social.mail} aria-label="Email">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+          <path d="m3.5 6.5 8.5 6 8.5-6" />
         </svg>
       </a>
     </div>

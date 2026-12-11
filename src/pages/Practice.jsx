@@ -1,30 +1,37 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal.jsx";
+import { AREAS } from "../content/practice.js";
+import { SCENES } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 
 export default function Practice() {
-  const { t } = useLang();
-  usePageTitle(t.nav.practice);
+  const { t, lang } = useLang();
+  const p = t.pages.practice;
+  usePageTitle(p.title);
+
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <header className="page__head">
-          <p className="page__label">{t.practice.eyebrow}</p>
-          <h1>{t.practice.title}</h1>
-          <p className="page__lead">{t.practice.subtitle}</p>
-        </header>
-        <ul className="areas">
-          {t.practice.items.map((item) => (
-            <li key={item.id}>
-              <Link to={`/practice/${item.slug}`} className="area">
-                <span className="area__name">{item.title}</span>
-                <span className="area__text">{item.text}</span>
-                <span className="area__tags">{item.tags.join(" · ")}</span>
+    <div className="inner">
+      <header className="inner__head container">
+        <span className="eyebrow">{t.practice.eyebrow}</span>
+        <h1>{p.title}</h1>
+        <p>{p.lead}</p>
+      </header>
+
+      <div className="container">
+        <ul className="group__list">
+          {AREAS.map((item, i) => (
+            <Reveal as="li" key={item.id} delay={i * 60}>
+              <Link className="row" to={`/practice/${item.slug}`}>
+                <img src={`${import.meta.env.BASE_URL}${item.photo}`} alt="" loading="lazy" />
+                <span className="row__name">{item[lang].name}</span>
+                <span className="row__blurb">{item[lang].blurb}</span>
+                <span className="row__meta">{item[lang].time}</span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
-    </main>
+    </div>
   );
 }

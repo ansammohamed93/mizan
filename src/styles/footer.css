@@ -1,0 +1,9 @@
+.ft { background: var(--ink); color: var(--on-ink); padding-block: clamp(40px, 6vw, 70px) 26px; }
+.ft__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; padding-block-end: 26px; border-block-end: 1px solid rgba(255,255,255,.14); }
+.ft__brand { display: grid; gap: 4px; }
+.ft__name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+.ft__area { font-size: .82rem; color: rgba(230,246,242,.6); letter-spacing: .06em; }
+.ft__nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: .9rem; color: rgba(230,246,242,.78); }
+.ft__nav a:hover { color: var(--seal-soft); }
+.contacts--ft a { border-color: rgba(255,255,255,.24); color: var(--on-ink); }
+.ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block-start: 18px; font-size: .78rem; color: rgba(230,246,242,.55); }

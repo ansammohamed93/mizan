@@ -1,26 +1,33 @@
+import Reveal from "../components/Reveal.jsx";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
-import Reveal from "../components/Reveal.jsx";
 
 export default function Reviews() {
   const { t } = useLang();
-  usePageTitle(t.nav.testimonials);
+  const p = t.pages.reviews;
+  const c = t.reviews;
+  usePageTitle(p.title);
+
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <header className="page__head">
-          <p className="page__label">{t.testimonials.eyebrow}</p>
-          <h1>{t.testimonials.title}</h1>
-        </header>
-        <div className="quotes">
-          {t.testimonials.items.map((item) => (
-            <Reveal key={item.name} className="quote">
-              <p className="quote__text">{item.quote}</p>
-              <p className="quote__who">{item.name}{item.role ? ` · ${item.role}` : ""}</p>
+    <div className="inner">
+      <header className="inner__head container">
+        <span className="eyebrow">{c.eyebrow}</span>
+        <h1>{p.title}</h1>
+        <p>{p.lead}</p>
+      </header>
+      <div className="container">
+        <ul className="rev__list rev__list--page">
+          {c.items.map((r, i) => (
+            <Reveal as="li" className="rev__item" key={r.n} delay={i * 80}>
+              <blockquote>“{r.q}”</blockquote>
+              <footer>
+                <span className="rev__n">{r.n}</span>
+                <span className="rev__role">{r.r}</span>
+              </footer>
             </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
-    </main>
+    </div>
   );
 }

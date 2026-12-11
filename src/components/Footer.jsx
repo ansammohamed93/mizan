@@ -1,32 +1,35 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import Contacts from "./Contacts.jsx";
+import { site } from "../content/site.js";
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const links = [
+    ["/practice", t.nav.practice],
+    ["/firm", t.nav.firm],
+    ["/reviews", t.nav.reviews],
+    ["/contact", t.nav.contact],
+  ];
   return (
-    <footer className="foot">
-      <div className="wrap foot__in">
-        <div>
-          <p className="foot__name">{t.common.firmName}</p>
-          <p className="foot__suf">{t.common.firmSuffix}</p>
-          <p className="foot__about">{t.footer.about}</p>
-          <p className="foot__city">{t.common.city}</p>
+    <footer className="ft">
+      <div className="container ft__in">
+        <div className="ft__top">
+          <div className="ft__brand">
+            <span className="ft__name">{lang === "ar" ? site.brandAr : site.brand}</span>
+            <span className="ft__area">{lang === "ar" ? site.area.ar : site.area.en}</span>
+          </div>
+          <nav className="ft__nav" aria-label={t.nav.home}>
+            {links.map(([to, label]) => (
+              <Link key={to} to={to}>{label}</Link>
+            ))}
+          </nav>
+          <Contacts className="contacts--ft" />
         </div>
-        <div>
-          <p className="foot__title">{t.footer.linksTitle}</p>
-          <Link to="/practice" className="foot__link">{t.nav.practice}</Link>
-          <Link to="/team" className="foot__link">{t.nav.team}</Link>
-          <Link to="/contact" className="foot__link">{t.nav.contact}</Link>
+        <div className="ft__bottom">
+          <span>{t.footer.rights}</span>
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
         </div>
-        <div>
-          <p className="foot__title">{t.footer.contactTitle}</p>
-          <Contacts />
-        </div>
-      </div>
-      <div className="wrap foot__bottom">
-        <span>© {new Date().getFullYear()} {t.common.firmName}. {t.footer.rights}</span>
-        <span>تصميم وتطوير: {t.site.designer}</span>
       </div>
     </footer>
   );
